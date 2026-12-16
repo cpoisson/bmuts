@@ -1,0 +1,14 @@
+# Synthetic example: a learner investigating a task queue.
+schema_version: '0.1'
+learning_profile:
+  preferences: [small_runnable_examples]
+  interaction:
+    concepts_per_step: 1
+    encourage_prediction: true
+  observations:
+    - kind: hypothesis
+      statement: A two-event timeline may make retry ordering clearer.
+      context: Working through a toy task queue.
+  privacy:
+    allow_public_export: false
+    allow_telemetry: false

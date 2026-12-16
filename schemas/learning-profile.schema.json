@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BMUTS private learning profile v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "learning_profile"],
+  "properties": {
+    "schema_version": {"const": "0.1"},
+    "learning_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "preferences": {"type": "array", "items": {"$ref": "#/$defs/text"}, "uniqueItems": true},
+        "interaction": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "concepts_per_step": {"type": "integer", "minimum": 1},
+            "prefer_concrete_examples": {"type": "boolean"},
+            "encourage_prediction": {"type": "boolean"},
+            "externalize_context": {"type": "boolean"}
+          }
+        },
+        "observations": {"type": "array", "items": {"$ref": "#/$defs/observation"}},
+        "privacy": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "allow_public_export": {"const": false},
+            "allow_telemetry": {"const": false}
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "text": {"type": "string", "minLength": 1},
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "statement", "context"],
+      "properties": {
+        "kind": {"enum": ["self_report", "observed_difficulty", "hypothesis", "tested_strategy"]},
+        "statement": {"$ref": "#/$defs/text"},
+        "context": {"$ref": "#/$defs/text"},
+        "evidence": {"$ref": "#/$defs/text"}
+      },
+      "if": {"properties": {"kind": {"const": "tested_strategy"}}},
+      "then": {"required": ["evidence"]}
+    }
+  }
+}

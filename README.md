@@ -4,19 +4,23 @@
 
 ## Try it
 
-Point your agent at [`skills/bmuts/SKILL.md`](skills/bmuts/SKILL.md) and ask:
+Ask your agent to follow [`skills/bmuts/SKILL.md`](skills/bmuts/SKILL.md), then give it a task:
 
-> BMUTS trace how the worker decides whether to retry a failed job. Start with one test. Ask me to predict one result before showing it.
+> Help me understand how this worker decides whether to retry a failed job. Start with one test and ask me to predict the result before showing it.
 
-**Pi:** from the target codebase, launch `pi --skill /path/to/bmuts/skills/bmuts`, then use `/skill:bmuts trace how the worker decides whether to retry`. This also works when running Pi inside a terminal orchestrator.
+If your agent supports Agent Skills, load the `skills/bmuts` directory. Otherwise, share the skill instructions in chat along with any relevant code or tests the agent can't access. No special command, BMUTS service, or BMUTS account is required.
 
-**Claude Code:** copy the whole `skills/bmuts` directory to `.claude/skills/bmuts` in the target project, then use `/bmuts trace …` as documented in [Claude Code's skill guide](https://code.claude.com/docs/en/skills). This installation path has not been runtime-tested here. For other harnesses, load the Agent Skills directory if supported or use the plain prompt above. BMUTS installs no custom slash command. No BMUTS service or account is required.
-
-- **Trace:** follow one observable behavior through verified code; predict, test and explain it back.
-- **Catch-up:** ask `catchup` with a project and last meaningful touchpoint. Get the changes worth understanding and one suggested trace.
-- **Resume:** bring a short checkpoint into a new session. The agent checks whether the source moved before picking up.
+- **Trace:** follow one observable behavior through the code, make a prediction, and test it. Ask for a small diagram if it helps.
+- **Catch up:** say what you last worked on or reviewed. The agent identifies what changed, what matters, and one behavior worth tracing.
+- **Resume:** share your checkpoint in a new session. The agent checks for relevant code changes before picking up where you left off.
 
 ## What counts as learning
+
+Remember **it’s OK to slow down.**
+
+Ask to stay on one step, see another example, or pause and pick up later. You set the pace.
+
+Start with one thing you want to do independently. No profile or questionnaire is required. In a first session, make one prediction and end by saying what helped or where you lost the thread.
 
 A lesson starts with an observable result. Together you follow one relevant path, sketch a model, predict a change, test it and reconstruct what happened. Later, try a variant without hints. The steps are optional; don't turn them into a ceremony.
 

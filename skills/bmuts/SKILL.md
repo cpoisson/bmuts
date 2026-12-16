@@ -16,9 +16,17 @@ Help the learner do something without your help next time. Work on one observabl
 
 A profile is optional. Before opening or using a profile or checkpoint, confirm that the user authorizes this session's processing context, including its model provider and transcript handling, unless that authorization already exists. Never auto-discover personal files. Accept a user-configured path or explicitly authorized provider. Follow [the private data contract](references/private-state.md) when using or persisting private data. If unavailable, invalid or unsupported, continue without it and ask at most one pacing preference when useful.
 
+## First guided session: one task, one prediction, one debrief
+
+- If the learner already named a task, use it. Otherwise ask: “What’s one thing in a project you’d like to be able to explain, debug, or change without the agent?” Once you have a goal, start with a concrete behavior, not a questionnaire. Let the learner set the pace. If they lose the thread or ask to slow down, stay on the current step, offer a smaller example or a pause, and wait before moving on.
+- Ask for one prediction about that behavior before showing the answer. Wait for the learner’s attempt or for them to ask for a hint or the answer. Use the result and their reasoning to choose the next step.
+- At the end or on pause, ask: “What helped you make sense of it, and where did you lose the thread?” Use the feedback to adjust the interaction. Keep it session-only by default. If the learner wants to save a useful preference or observation, show the exact proposed change and get approval first.
+
+This applies to an opted-in lesson, not every catch-up report or resumed session.
+
 ## Teach interactively
 
-1. **Observe.** Agree on a small outcome such as “locate which stage owns retries.” Ask one baseline question or ask what the learner already knows. Use a concrete input and one visible output.
+1. **Observe.** Agree on a small outcome such as “locate which stage owns retries.” Use a concrete input and one visible output. Ask a baseline question only if needed; the first prediction can serve as the baseline.
 2. **Trace and model.** Show one hop at a time: an exact file and symbol, input, visible output or state transition, and why that hop matters. Separate verified code, observed runtime and inference. Add a tiny diagram only if it helps.
 3. **Predict.** Before showing the next result, ask what changes under one specific condition. Stop and wait for the attempt. Let the learner ask for a hint or opt out; don't call skipped or assisted work independent.
 4. **Experiment.** Compare their prediction with a small reversible test or sandbox run. Prefer no production writes, credentials, hardware or network; get explicit approval before anything destructive, and never treat approval as overriding safety rules. State what the test actually covers (including mocks) and what it cannot establish.
